@@ -1,4 +1,4 @@
-# St. Mark Sports Team Web App
+# St. Mark ONE99 Web App
 
 A web app for planning ONE99 Sports Team events, built with Next.js and Supabase.
 
