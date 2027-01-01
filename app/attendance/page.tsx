@@ -76,13 +76,13 @@ export default async function AttendancePage({ searchParams }: { searchParams: P
 
       {error ? (
         <p className="error">Could not load attendance: {error.message}</p>
+      ) : overview ? (
+        <Overview rows={attendanceOverview(days, members, today)} />
       ) : !day ? (
         <div className="empty-state">
           <CalendarIcon size={28} />
           <p>No attendance yet. Days appear here once members scan the QR code in the mobile app.</p>
         </div>
-      ) : overview ? (
-        <Overview rows={attendanceOverview(days, members, today)} />
       ) : (
         <div className="attendance">
           <nav className="attendance-days" aria-label="Days">
@@ -149,25 +149,19 @@ function Overview({ rows }: { rows: MemberAttendance[] }) {
         return (
           <li key={member.id}>
             <strong dir="auto">{name}</strong>
-            {percent === null ? (
-              <span className="muted attendance-none">No days yet</span>
-            ) : (
-              <>
-                <span
-                  className="bar-track"
-                  role="progressbar"
-                  aria-label={`${name}’s attendance`}
-                  aria-valuemin={0}
-                  aria-valuemax={100}
-                  aria-valuenow={percent}
-                >
-                  {percent > 0 && <span className="bar-fill" style={{ width: `${percent}%` }} />}
-                </span>
-                <span className="bar-row-value">
-                  {percent}% <small>{came} of {total} {total === 1 ? 'day' : 'days'}</small>
-                </span>
-              </>
-            )}
+            <span
+              className="bar-track"
+              role="progressbar"
+              aria-label={`${name}’s attendance`}
+              aria-valuemin={0}
+              aria-valuemax={100}
+              aria-valuenow={percent}
+            >
+              {percent > 0 && <span className="bar-fill" style={{ width: `${percent}%` }} />}
+            </span>
+            <span className="bar-row-value">
+              {percent}% <small>{total ? `${came} of ${total} ${total === 1 ? 'day' : 'days'}` : 'No days yet'}</small>
+            </span>
           </li>
         );
       })}

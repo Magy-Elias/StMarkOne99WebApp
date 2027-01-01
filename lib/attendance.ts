@@ -57,8 +57,8 @@ export type MemberAttendance = {
   came: number;
   /** Days that count for this member (see attendanceOverview). */
   total: number;
-  /** 0–100, rounded; null when no day counts for them yet. */
-  percent: number | null;
+  /** 0–100, rounded; 0 when no day counts for them yet. */
+  percent: number;
 };
 
 /**
@@ -80,7 +80,7 @@ export function attendanceOverview(days: AttendanceDay[], team: TeamMember[], to
     .map((member) => {
       const c = came.get(member.id) ?? 0;
       const total = c + (missed.get(member.id) ?? 0);
-      return { member, came: c, total, percent: total ? Math.round((c / total) * 100) : null };
+      return { member, came: c, total, percent: total ? Math.round((c / total) * 100) : 0 };
     })
-    .sort((a, b) => (b.percent ?? -1) - (a.percent ?? -1) || a.member.full_name.localeCompare(b.member.full_name));
+    .sort((a, b) => b.percent - a.percent || a.member.full_name.localeCompare(b.member.full_name));
 }

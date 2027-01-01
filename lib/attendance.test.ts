@@ -50,9 +50,11 @@ test('overview: percentage per member, best first, without the admin', () => {
   const overview = (today: string) =>
     attendanceOverview(days, team, today).map((o) => [o.member.id, o.came, o.total, o.percent]);
 
+  // Before the first check-in, everyone is listed at 0%.
+  expect(attendanceOverview([], team, '2027-01-01').map((o) => o.percent)).toEqual([0, 0, 0, 0, 0]);
   // Today (Jan 15) isn't over: it only counts for mina, who already came.
   expect(overview('2027-01-15')).toEqual([
-    ['late', 1, 1, 100], ['mina', 3, 3, 100], ['sara', 1, 2, 50], ['tony', 0, 2, 0], ['new', 0, 0, null],
+    ['late', 1, 1, 100], ['mina', 3, 3, 100], ['sara', 1, 2, 50], ['new', 0, 0, 0], ['tony', 0, 2, 0],
   ]);
   expect(overview('2027-01-16')).toEqual([
     ['mina', 3, 3, 100], ['late', 1, 2, 50], ['sara', 1, 3, 33], ['new', 0, 1, 0], ['tony', 0, 3, 0],
