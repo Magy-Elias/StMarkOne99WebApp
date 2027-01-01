@@ -1324,7 +1324,40 @@ main { min-height: 100dvh; }
   /* Phones: below the fixed top bar (58px). */
   .members-sticky { top: 58px; margin-top: -18px; padding-top: 18px; }
 }
-.members-group h2 { display: flex; align-items: center; gap: 8px; margin: 0 0 12px; font-size: 1.1rem; }
+.members-group h2, .members-group h3 { display: flex; align-items: center; gap: 8px; margin: 0 0 12px; font-size: 1.1rem; }
+
+/* Attendance page: the days on the left, who came / didn't on the right */
+.attendance { display: grid; grid-template-columns: 230px minmax(0, 1fr); gap: 24px; align-items: start; }
+.attendance-days {
+  position: sticky; top: 24px; max-height: calc(100vh - 48px); overflow: auto;
+  display: flex; flex-direction: column; gap: 8px;
+}
+.attendance-day {
+  flex-shrink: 0; display: flex; flex-direction: column; gap: 2px; padding: 10px 14px;
+  color: var(--text); text-decoration: none; font-size: 0.92rem;
+  background: var(--card); border: 1px solid var(--border); border-radius: var(--radius-sm);
+}
+.attendance-day .muted { font-size: 0.84rem; }
+.attendance-day:hover { border-color: var(--accent); }
+.attendance-day.is-active { border-color: var(--primary); background: var(--color-blue-tint); }
+.attendance-title { margin: 0 0 16px; font-size: 1.25rem; }
+/* Members overview tab: name, progress bar, percentage */
+.attendance-overview {
+  list-style: none; margin: 0; padding: 4px 18px;
+  background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow-sm);
+}
+.attendance-overview li {
+  display: grid; grid-template-columns: minmax(0, 220px) minmax(0, 1fr) 150px; gap: 6px 18px; align-items: center; padding: 14px 0;
+}
+.attendance-overview li + li { border-top: 1px solid var(--border); }
+.attendance-overview strong { overflow-wrap: anywhere; }
+@media (max-width: 768px) {
+  /* Phones: the days become a row that scrolls sideways. */
+  .attendance { grid-template-columns: minmax(0, 1fr); gap: 18px; }
+  .attendance-overview li { grid-template-columns: minmax(0, 1fr) auto; }
+  .attendance-overview .bar-track { grid-row: 2; grid-column: 1 / -1; }
+  .attendance-days { position: static; flex-direction: row; max-height: none; padding-bottom: 6px; }
+}
 
 /* Event Registration: event type (One day / Conference) */
 .reg-category { border: 0; padding: 0; margin: 0; min-width: 0; }

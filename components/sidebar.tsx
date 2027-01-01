@@ -4,7 +4,7 @@ import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
 import { supabase } from '@/lib/supabase/client';
-import { CalendarIcon, FormIcon, GamesIcon, HomeIcon, ListIcon, LogoutIcon, UsersIcon, BoxIcon, UserIcon } from '@/components/icons';
+import { CalendarIcon, CheckIcon, FormIcon, GamesIcon, HomeIcon, ListIcon, LogoutIcon, UsersIcon, BoxIcon, UserIcon } from '@/components/icons';
 import { isAdmin, type Viewer } from '@/lib/roles';
 import { usePendingHref } from '@/components/NavigationProvider';
 
@@ -29,7 +29,12 @@ export default function Sidebar({ viewer }: { viewer: Viewer }) {
     { href: '/conferences', label: 'Conferences', Icon: UsersIcon },
     { href: '/members', label: 'Members', Icon: UserIcon },
     // Admin only for now.
-    ...(admin ? [{ href: '/tools', label: 'Tools', Icon: BoxIcon }] : []),
+    ...(admin
+      ? [
+          { href: '/attendance', label: 'Attendance', Icon: CheckIcon },
+          { href: '/tools', label: 'Tools', Icon: BoxIcon },
+        ]
+      : []),
   ];
 
   // While the mobile menu is open: close it with Escape, and stop the page

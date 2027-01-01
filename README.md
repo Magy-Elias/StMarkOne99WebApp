@@ -1,4 +1,4 @@
-# St. Mark Sports Team Web App
+# St. Mark ONE99 Web App
 
 A web app for planning ONE99 Sports Team events, built with Next.js and Supabase.
 
@@ -16,6 +16,7 @@ Every page requires logging in, except Form 1 and the login screen.
 
 - `/login`: sign in with email and password
 - `/conferences`: conferences (name, first and last day, conference leader). Admin adds / edits them; everyone can view
+- `/attendance`: who came and who didn't, day by day, and each member's attendance percentage (admin only). Members check in with the mobile app
 
 ### Conferences
 Each event has a category: **One day** (default) or **Conference**, set by the admin on the event's Edit page. A Conference event belongs to the conference whose days include its date. The conference leader can assign leaders and co-leaders and edit games on every event of their conference. Each event day has 1–2 leaders (at least one) and up to 2 co-leaders.
